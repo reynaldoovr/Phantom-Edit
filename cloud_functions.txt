@@ -1,0 +1,36 @@
+﻿Cloud Functions:
+Name: speech-to-text-gcc
+region: europe-west1
+Scale: Automatic
+Net Ingress: All
+Image: Python 3.13 (Ubuntu 22)
+function entry point: transcribe_audio_from_gcs
+Authentication: mandatory authentication
+
+
+Name: decididor-servicio
+region: europe-west1
+Scale: Automatic
+Net Ingress: All
+Image: Python 3.13 (Ubuntu 22)
+function entry point: process_request
+Authentication: Allow unauthenticated invocations
+Es crida mitjançant una petició POST amb un JSON amb les seguents dades: 
+requestId (ID per identificar la peticio),imageRef (enllaç gs de l'arxiu d'imatge al bucket), audioRef (enllaç gs de l'arxiu d'audio al bucket), text (text de la peticio)
+
+Name: classicedit
+region: europe-west1
+Scale: Automatic
+Net Ingress: All
+Image: Python 3.13 (Ubuntu 22)
+function entry point: entry_point
+Authentication: mandatory authentication
+
+
+Name: generar-vertex
+region: europe-west1
+Scale: Automatic
+Net Ingress: All
+Image: Python 3.13 (Ubuntu 22)
+function entry point: generate_image
+Authentication: mandatory authentication
